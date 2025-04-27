@@ -12,3 +12,9 @@ In this sample, we added the loader for shaders and link them to a single progra
 * Shader
 * Program
 * VAO and VBO
+
+## References
+
+* [Hello Triangle](https://learnopengl.com/Getting-started/Hello-Triangle)
+* [Shaders](https://learnopengl.com/Getting-started/Shaders)
+
