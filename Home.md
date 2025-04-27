@@ -12,8 +12,8 @@ The goal of this project is to provide a hands-on approach to understanding the 
 
 Each tutorial corresponds to a target in the Xcode project. Select the desired scheme in Xcode to build and run a specific tutorial. The tutorials cover topics such as:
     
-1. [[Tutorial 01 ‐ Triangle]] - Using shaders by render color triangle
-2. Textures mapping (Tutorial 2)
+1. [[Tutorial 01 ‐ Triangle]]
+2. [[Tutorial 02 ‐ Texture Mapping]]
 3. ... and more as the project progresses.
 
 ## Project Structure
