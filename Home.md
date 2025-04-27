@@ -43,7 +43,7 @@ Encountering issues during development is part of the learning process. If you r
 
 I have documented a specific issue related to debugging in Xcode that you might encounter:
 
-- [Xcode launches the program twice](https://gemini.google.com/app/link_to_your_article_page "null")
+- [[Xcode launches the program twice]]
     
 ## Acknowledgements
 
