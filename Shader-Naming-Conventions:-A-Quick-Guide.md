@@ -1,5 +1,24 @@
 Writing clear and readable shader code is essential for maintainability and collaboration. While there's no single strict standard, adopting consistent naming conventions can significantly improve the clarity of your GLSL shaders. A widely used approach involves using prefixes to indicate the type or purpose of a variable.
 
+```glsl
+#version 410 core
+
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec2 aTexCoord;
+
+out vec2 vTexCoord;
+
+uniform mat4 uModel;
+uniform mat4 uView;
+uniform mat4 uProjection;
+
+void main()
+{
+    gl_Position = uProjection * uView * uModel * vec4(aPos, 1.0);
+    vTexCoord = aTexCoord;
+}
+```
+
 # Attributes (`a` prefix)
 
 Vertex attributes are the per-vertex inputs to your vertex shader, typically coming from your Vertex Buffer Objects (VBOs). Using the prefix `a` for these variables clearly identifies them as attribute data.
