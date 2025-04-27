@@ -34,6 +34,10 @@ To get started with the project on your macOS machine:
 3. Open the `LearnOpenGL.xcodeproj` in Xcode.
 4. Configure the build settings and phases for each target (Header Search Paths, Library Search Paths, Copy Files, Link Binary With Libraries) to correctly link the external libraries and copy assets.
 
+## Coding convention
+
+- [[Shader Naming Conventions: A Quick Guide]]
+
 ## Troubleshooting
 
 Encountering issues during development is part of the learning process. If you run into problems, check the following resources:
