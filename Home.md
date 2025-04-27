@@ -8,6 +8,14 @@ The repository contains code examples and experiments specifically tailored for 
 
 The goal of this project is to provide a hands-on approach to understanding the fundamental concepts of real-time 3D graphics programming using OpenGL. Each major concept or tutorial from learnopengl.com is implemented as a separate target within a single Xcode project, allowing you to build and run individual examples.
 
+### Tutorials
+
+Each tutorial corresponds to a target in the Xcode project. Select the desired scheme in Xcode to build and run a specific tutorial. The tutorials cover topics such as:
+    
+1. [[Tutorial 01 ‐ Triangle]] - Using shaders by render color triangle
+2. Textures mapping (Tutorial 2)
+3. ... and more as the project progresses.
+
 ## Project Structure
 
 The code and assets are organized to keep things clear and manageable:
@@ -25,14 +33,6 @@ To get started with the project on your macOS machine:
 2. Obtain and place the necessary external libraries (GLM, STB, GLFW, GLAD) in the `External/` folder as described in the repository's README or a dedicated setup page.
 3. Open the `LearnOpenGL.xcodeproj` in Xcode.
 4. Configure the build settings and phases for each target (Header Search Paths, Library Search Paths, Copy Files, Link Binary With Libraries) to correctly link the external libraries and copy assets.
-
-## Tutorials
-
-Each tutorial in the repository corresponds to a target in the Xcode project. Select the desired scheme in Xcode to build and run a specific tutorial. The tutorials cover topics such as:
-    
-1. Using shaders by render color triangle (Tutorial 1)
-2. Textures mapping (Tutorial 2)
-3. ... and more as the project progresses.
 
 ## Troubleshooting
 
