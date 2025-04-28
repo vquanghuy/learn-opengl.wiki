@@ -7,7 +7,7 @@ Depended libraries
 
 In this tutorial, we render a rectangle and rotate it around the Z axis.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/bccb3df0-d0b7-4932-8708-856157a3d6e9" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/c0be0457-2635-4677-8287-0c5e0c114c77" />
 
 # Keynotes
 
