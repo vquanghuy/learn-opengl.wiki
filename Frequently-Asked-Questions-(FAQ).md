@@ -35,3 +35,7 @@ Refer [Shader Naming Conventions: A Quick Guide](https://github.com/vquanghuy/le
 **Q: Why is the class that manages the linked shader program named `Shader` instead of `ShaderProgram`?**
 
 **A:** While OpenGL technically distinguishes between individual shaders (vertex, fragment) and a linked shader program, the term "Shader" is commonly used in practice within the OpenGL community and many libraries as a shorthand or general term to refer to the complete, usable program object that is bound and used for rendering. Therefore, naming the class `Shader` aligns with this common convention.
+
+**Q: What is the difference between a Mesh and a Model?**
+
+**A:** In 3D graphics, a **Mesh** refers to the raw geometric data (vertices, edges, faces, and associated per-vertex attributes like normals and texture coordinates) that defines the shape of a single part of an object. A **Model**, on the other hand, is a higher-level representation of a complete object, often composed of one or more Meshes, along with material properties, textures, transformation data, and potentially a scene hierarchy or animation. The `Mesh` class in this project encapsulates the geometric data and its OpenGL rendering setup, while a `Model` would typically contain one or more `Mesh` objects and their associated appearance data.
