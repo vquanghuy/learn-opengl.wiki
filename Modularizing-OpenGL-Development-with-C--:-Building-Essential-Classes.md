@@ -206,3 +206,80 @@ private:
     std::chrono::high_resolution_clock::time_point lastTime;
 };
 ```
+
+## Developing a Mesh Class
+
+To manage the geometric data and its associated OpenGL buffer objects (VAO, VBO, EBO), a `Mesh` class was developed. This class encapsulates the raw vertex and index data that defines the shape of a 3D object.
+
+The design of the `Mesh` class separates the storage of vertex and index data (handled in the constructor) from the OpenGL resource setup. A `setupMesh()` method is responsible for generating the VAO, VBO, and EBO, uploading the vertex and index data to the GPU, and configuring the vertex attribute pointers. This method must be called after a valid OpenGL context has been made current.
+
+A `draw()` method was included to handle binding the VAO and issuing the `glDrawElements` call to render the mesh. Resource cleanup for the OpenGL buffer objects and the VAO is handled automatically in the `Mesh`'s destructor.
+
+The `Mesh` class is designed to work with raw vertex and index data, typically provided by a separate model loading library when dealing with complex 3D model files.
+
+```cpp
+// Define a simple Vertex structure to hold common vertex attributes
+// This makes it easier to pass vertex data around.
+struct Vertex {
+    glm::vec3 position;
+    glm::vec3 normal;
+    glm::vec2 texCoords;
+    // Add other attributes like tangent, bitangent if needed
+};
+
+class Mesh
+{
+public:
+    // Constructor: Stores the vertex and index data.
+    // Does NOT generate OpenGL buffers or VAO here.
+    Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices);
+    // Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices, const std::vector<TextureInfo>& textures); // If handling textures
+
+    // Destructor: Deletes the OpenGL buffers and VAO.
+    ~Mesh();
+
+    // Prevent copying (meshes are not copyable)
+    Mesh(const Mesh&) = delete;
+    Mesh& operator=(const Mesh&) = delete;
+
+    // Optional: Allow moving (transfer ownership of OpenGL IDs)
+    Mesh(Mesh&& other) noexcept;
+    Mesh& operator=(Mesh&& other) noexcept;
+
+    // Method to setup OpenGL buffers and VAO.
+    // This must be called AFTER creating the Mesh object and
+    // AFTER a valid OpenGL context has been made current.
+    // Returns true on success, false on failure.
+    // Errors will be printed to cerr.
+    bool setupMesh();
+
+    // Method to draw the mesh.
+    // Requires the appropriate shader to be used beforehand.
+    // Only safe to call if isValid() is true.
+    void draw() const;
+
+    // Check if the mesh was set up successfully (VAO is valid).
+    bool isValid() const { return VAO != 0; }
+
+    // Get the VAO ID (use with caution).
+    GLuint getVAO() const { return VAO; }
+
+
+private:
+    // Mesh Data (stored in the object)
+    std::vector<Vertex> vertices;
+    std::vector<unsigned int> indices;
+    // std::vector<TextureInfo> textures; // If handling textures
+
+    // OpenGL Render Data (generated in setupMesh)
+    GLuint VAO = 0; // Vertex Array Object
+    GLuint VBO = 0; // Vertex Buffer Object
+    GLuint EBO = 0; // Element Buffer Object (Index Buffer)
+
+    // Utility function for reporting errors
+    void logError(const std::string& message) const;
+
+    // Helper function to setup the buffer objects and vertex attributes
+    void setupBuffers();
+};
+```
