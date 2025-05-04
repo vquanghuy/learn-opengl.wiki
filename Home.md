@@ -26,6 +26,8 @@ The code and assets are organized to keep things clear and manageable:
 - `External/`: Houses the necessary external libraries (GLM, STB, GLFW, GLAD).
 - `Assets/`: Stores assets like shaders and textures, organized by tutorial.
 
+Beside, the source code also structured based on [Modularizing OpenGL Development with C++: Building Essential Classes](https://github.com/vquanghuy/learn-opengl/wiki/Modularizing-OpenGL-Development-with-C--:-Building-Essential-Classes)
+
 ## Setup and Building
 
 To get started with the project on your macOS machine:
@@ -46,8 +48,9 @@ Encountering issues during development is part of the learning process. If you r
 - The repository's README.
 - The build settings and phases in your Xcode project.
 
-I have documented a specific issue related to debugging in Xcode that you might encounter:
+I have documented a specific issue that you might encounter:
 
+- [Frequently Asked Questions (FAQ)](https://github.com/vquanghuy/learn-opengl/wiki/Frequently-Asked-Questions-(FAQ))
 - [[Xcode launches the program twice]]
     
 ## Acknowledgements
