@@ -30,6 +30,8 @@ The details is discussed in [Xcode launches the program twice](https://github.co
 
 **A:** A consistent naming convention is adopted for shader variables to improve readability. This involves using prefixes: `a` for vertex attributes (`in` variables in the vertex shader), `u` for uniforms (data set from the CPU), and `v` for varyings (data passed and interpolated between shader stages).
 
+Refer [Shader Naming Conventions: A Quick Guide](https://github.com/vquanghuy/learn-opengl/wiki/Shader-Naming-Conventions:-A-Quick-Guide)
+
 **Q: Why is the class that manages the linked shader program named `Shader` instead of `ShaderProgram`?**
 
 **A:** While OpenGL technically distinguishes between individual shaders (vertex, fragment) and a linked shader program, the term "Shader" is commonly used in practice within the OpenGL community and many libraries as a shorthand or general term to refer to the complete, usable program object that is bound and used for rendering. Therefore, naming the class `Shader` aligns with this common convention.
