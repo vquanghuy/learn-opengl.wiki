@@ -14,7 +14,7 @@ Each tutorial corresponds to a target in the Xcode project. Select the desired s
     
 1. [[Tutorial 01 ‐ Color Triangle]]
 2. [[Tutorial 02 ‐ Texture Mapping]]
-1. [[Tutorial 04 ‐ Transformation]]
+1. [[Tutorial 03 ‐ Transformation]]
 3. ... and more as the project progresses.
 
 ## Project Structure
