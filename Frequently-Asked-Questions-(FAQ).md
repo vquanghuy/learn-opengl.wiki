@@ -8,6 +8,8 @@ This article addresses some common questions and design considerations that aros
 
 **A:** A specific issue was encountered where the Xcode debugger on macOS could cause instability (such as spawning multiple windows) on immediate re-runs of the application. This was addressed by implementing a small sleep delay at the start of the application using a static helper method `debuggerSleepWorkaround()` within the `GLWindow` class. This workaround helps ensure the previous process fully terminates before a new debugging session begins.
 
+The details is discussed in [Xcode launches the program twice](https://github.com/vquanghuy/learn-opengl/wiki/Xcode-launches-the-program-twice)
+
 **Q: How are asset file paths managed when running the executable from Xcode's build directory?**
 
 **A:** Properly managing asset file paths (like shader and texture files) when running an executable from Xcode's build directory required using the "Copy Files" build phase. This phase is configured to copy assets relative to the executable, ensuring the program can find its resources regardless of the working directory from which it is launched.
