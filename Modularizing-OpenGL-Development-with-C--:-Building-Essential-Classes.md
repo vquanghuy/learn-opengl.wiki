@@ -283,3 +283,9 @@ private:
     void setupBuffers();
 };
 ```
+
+## Developing a Camera Class
+
+To manage the viewpoint and calculate the view transformation for the 3D scene, a `Camera` class was developed. This class encapsulates the camera's position, orientation (often represented by pitch and yaw angles), and utility vectors (Front, Up, Right, WorldUp).
+
+The `Camera` class provides a method (`getViewMatrix()`) to calculate the view matrix using these attributes, typically employing `glm::lookAt`. It also includes methods (`processKeyboard`, `processMouseMovement`, `processMouseScroll`) to process user input from keyboard, mouse movement, and mouse scrolling to update the camera's position and orientation dynamically. An internal helper method is used to recalculate the camera's direction and orientation vectors whenever the pitch or yaw changes. This class centralizes the camera logic, making it easier to manage the viewpoint in the 3D scene.
