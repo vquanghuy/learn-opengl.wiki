@@ -52,6 +52,7 @@ Encountering issues during development is part of the learning process. If you r
 I have documented a specific issue that you might encounter:
 
 - [Frequently Asked Questions (FAQ)](https://github.com/vquanghuy/learn-opengl/wiki/Frequently-Asked-Questions-(FAQ))
+- [Troubeshooting](https://github.com/vquanghuy/learn-opengl/wiki/Troubeshooting)
 - [[Xcode launches the program twice]]
     
 ## Acknowledgements
