@@ -424,3 +424,61 @@ To handle the loading and management of OpenGL cube map textures specifically fo
 The `CubeTexture` class stores the file paths for the six faces of the cubemap during construction but defers the actual loading process to its `load()` method. The `load()` method is responsible for loading the image data (typically with a library like `stb_image.h`), creating the OpenGL `GL_TEXTURE_CUBE_MAP` object, and configuring its parameters.
 
 The class provides methods (`bind`, `unbind`) for activating texture units and binding or unbinding the cubemap texture. It also includes methods (`isValid`, `getID`) to check if the texture was loaded successfully and retrieve its OpenGL identifier. Move constructors and assignment operators are implemented to ensure correct resource ownership transfer, and the destructor handles the cleanup of the OpenGL texture resource. The `CubeTexture` class acts as a dedicated container for the cubemap texture resource, intended to be used by other scene elements like the `Skybox`.
+
+```
+#ifndef CUBETEXTURE_H
+#define CUBETEXTURE_H
+
+#include <vector>
+#include <string>
+#include <glad/gl.h>
+
+#include <iostream>
+
+class CubeTexture
+{
+public:
+    // Constructor: Stores the file paths but does NOT load the images or create the OpenGL texture.
+    CubeTexture(const std::vector<std::string>& faces);
+
+    // Destructor: Deletes the OpenGL texture object.
+    ~CubeTexture();
+
+    // Prevent copying (textures are not copyable)
+    CubeTexture(const CubeTexture&) = delete;
+    CubeTexture& operator=(const CubeTexture&) = delete;
+
+    // Allow moving (transfer ownership)
+    CubeTexture(CubeTexture&& other) noexcept;
+    CubeTexture& operator=(CubeTexture&& other) noexcept;
+
+    // Method to load the images, create the OpenGL cubemap texture, and configure it.
+    // This must be called AFTER creating the CubeTexture object and
+    // AFTER a valid OpenGL context has been made current.
+    // Returns true on success, false on failure.
+    // Errors will be printed to cerr.
+    bool load();
+
+    // Bind the cubemap texture to a specific texture unit.
+    // Only safe to call if isValid() is true.
+    void bind(GLuint textureUnit = 0) const; // Default to texture unit 0
+
+    // Unbinds the cubemap texture from a specific texture unit
+    void unbind(unsigned int textureUnit = 0) const; // Unbind from GL_TEXTURE_CUBE_MAP target
+
+    // Check if the texture was loaded and created successfully.
+    bool isValid() const { return ID != 0; }
+
+    // Get the OpenGL texture ID.
+    GLuint getID() const { return ID; }
+
+private:
+    GLuint ID = 0; // The OpenGL texture ID (0 indicates invalid/not loaded)
+    std::vector<std::string> faces; // Stored file paths to the cubemap faces
+
+    // Utility function for reporting errors
+    void logError(const std::string& message) const;
+};
+
+#endif // CUBETEXTURE_H
+```
