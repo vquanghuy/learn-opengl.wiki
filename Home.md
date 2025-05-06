@@ -16,7 +16,7 @@ Each tutorial corresponds to a target in the Xcode project. Select the desired s
 1. [[Tutorial 02 ‐ Texture Mapping]]
 1. [[Tutorial 03 ‐ Transformation]]
 1. [[Tutorial 04 ‐ Camera]]
-1. [[Tutorial 05 - Skybox]]
+1. [[Tutorial 05 ‐ Skybox]]
 
 Planned tutorial
 
