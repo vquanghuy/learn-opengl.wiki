@@ -425,7 +425,7 @@ The `CubeTexture` class stores the file paths for the six faces of the cubemap d
 
 The class provides methods (`bind`, `unbind`) for activating texture units and binding or unbinding the cubemap texture. It also includes methods (`isValid`, `getID`) to check if the texture was loaded successfully and retrieve its OpenGL identifier. Move constructors and assignment operators are implemented to ensure correct resource ownership transfer, and the destructor handles the cleanup of the OpenGL texture resource. The `CubeTexture` class acts as a dedicated container for the cubemap texture resource, intended to be used by other scene elements like the `Skybox`.
 
-```
+```cpp
 #ifndef CUBETEXTURE_H
 #define CUBETEXTURE_H
 
